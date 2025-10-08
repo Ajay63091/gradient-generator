@@ -60,27 +60,27 @@ const App = () => {
   // UI render karna
   return (
     <div className="min-h-screen bg-white py-12">
-      <div className="w-9/12 mx-auto space-y-8">
+      <div className="w-11/12 md:w-9/12 mx-auto space-y-8">
         {/* Header section with input controls */}
         <div
-          className="flex justify-between p-6 rounded-xl"
+          className="flex flex-col md:flex-row items-center gap-4  justify-between p-6 md:p-6 rounded-xl transition-all duration-300"
           style={{
             background: getHexColorCode(), // Random background color
           }}
         >
-          <h1 className="text-3xl font-bold">🎨 Gradient Generator - {type}</h1>
-          <div className="flex gap-4">
+          <h1 className="text-2xl md:3xl md:text-center sm:text-center font-bold">🎨 Gradient Generator - {type}</h1>
+          <div className="flex flex-col sm:flex-row gap-4">
             {/* Gradient count input */}
             <input
               value={num}
-              className="border border-slate-300 bg-white rounded-lg w-[100px] p-2"
+              className="border border-slate-300 bg-white rounded-lg w-full sm:w-[100px] p-2"
               placeholder="12"
               onChange={(e) => setNum(Number(e.target.value))}
             />
             {/* Gradient type selector */}
             <select
               value={type}
-              className="border border-slate-300 bg-white rounded-lg w-[100px] p-2"
+              className="border border-slate-300 bg-white rounded-lg w-full sm:w-[100px] p-2"
               onChange={(e) => setType(e.target.value)}
             >
               <option value="linear">Linear</option>
@@ -88,7 +88,7 @@ const App = () => {
             </select>
             {/* Generate button */}
             <button
-              className="px-16 py-2 bg-rose-500 text-white rounded font-medium"
+              className=" w-full sm:w-auto px-6 sm:px-16 py-2 bg-rose-500 text-white rounded font-medium hover:bg-rose-600 transition-all"
               onClick={generateGradient}
             >
               Generate
@@ -97,7 +97,7 @@ const App = () => {
         </div>
 
         {/* Gradient cards grid */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {gradients.map((item, index) => (
             <div
               key={index}
@@ -109,7 +109,7 @@ const App = () => {
               {/* Copy button */}
               <button
                 onClick={() => onCopy(item.css)}
-                className="bg-black/50 hover:bg-black text-white rounded absolute bottom-3 right-3 text-[10px] py-1 px-2"
+                className="bg-black/50 hover:bg-black text-white rounded absolute bottom-2 right-2 sm:text-shadow-violet-200 text-[10px] py-1 px-2"
               >
                 COPY
               </button>
